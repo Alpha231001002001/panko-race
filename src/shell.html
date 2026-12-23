@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1130">
+<title>Panko Race — Midnight Docks</title>
+<style>/* EMBEDDED_FONTS */</style>
+<style>/* GAME_CSS */</style>
+</head>
+<body>
+<div id="boot"><div class="bootTitle">PANKO RACE</div><div class="bootBar"><i></i></div><small>BUILDING MIDNIGHT DOCKS</small></div>
+<img id="creatorPhoto" src="/* CREATOR_PHOTO */" alt="Portrait of Dipanko Misra" hidden>
+<canvas id="world" aria-label="3D racing scene"></canvas>
+<div id="grain"></div>
+<div id="reticle" class="hidden">+</div>
+<div id="garage" class="screen">
+  <header class="mast"><div class="brand"><span class="brandmark">P</span> PANKO <b>RACE</b></div><div class="mastRight">MIDNIGHT DOCKS <span> / </span> WORLD SERIES</div></header>
+  <section class="hero">
+    <div class="eyebrow"><i></i> ARCADE COMBAT RACING</div>
+    <svg class="chainArt" viewBox="0 0 150 90" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M53 52 37 68 Q28 77 17 66 L10 58 Q2 48 12 38 L28 22 Q37 13 47 23 L54 30" stroke="#0b1130" stroke-width="15"/>
+        <path d="M53 52 37 68 Q28 77 17 66 L10 58 Q2 48 12 38 L28 22 Q37 13 47 23 L54 30" stroke="#2aeafa" stroke-width="8"/>
+        <path d="M94 34 110 18 Q119 9 130 20 L137 28 Q145 38 135 48 L119 64 Q110 73 100 63 L93 56" stroke="#0b1130" stroke-width="15"/>
+        <path d="M94 34 110 18 Q119 9 130 20 L137 28 Q145 38 135 48 L119 64 Q110 73 100 63 L93 56" stroke="#ff286e" stroke-width="8"/>
+        <path d="m65 31 5 -12 m8 20 10 -5 m-28 9 -12 3 m25 12 -5 15" stroke="#ceff40" stroke-width="4"/>
+      </g>
+    </svg>
+    <h1><span>PANKO</span><span>RACE</span></h1>
+    <p>Hook the pack. Break the line.</p>
+    <button id="start" class="primary">START RACE <b>↗</b></button>
+    <button id="tour" class="tourBtn">TRACK TOUR</button>
+    <div class="raceMeta"><span>SELECT LAPS</span><span>06 RIDERS</span><span class="hard">MAX</span></div>
+    <div id="bestBadge"></div>
+  </section>
+  <section class="bikeCard">
+    <div class="bikeTop"><span>GARAGE / <b id="bikeIndex">01</b></span><span id="bikeClass"></span></div>
+    <div class="bikeSelect"><button id="prev" aria-label="Previous bike">‹</button><h2 id="bikeName"></h2><button id="next" aria-label="Next bike">›</button></div>
+    <div id="bikeWeapon" class="bikeWeapon"></div>
+    <div id="burstName" class="burstName"></div>
+    <div id="stats" class="stats"></div>
+    <div class="preview"><button id="testFire">FIRE</button><button id="testHook">TOW</button><button id="testSaw">SAWS</button><button id="testBlast">BURST</button></div>
+  </section>
+  <footer class="garageFoot"><div class="creatorCredit"><b>CREATED BY DIPANKO MISRA</b><small>ECE undergraduate · Full-stack developer</small></div><button id="aboutBtn">ABOUT THE CREATOR</button><button id="helpBtn">CONTROLS</button><button id="creditBtn">LICENSES</button><button id="sound">SOUND ON</button></footer>
+</div>
+<div id="hud" class="screen hidden">
+  <div class="hudTop">
+    <div class="hudBlock"><small>POSITION</small><strong id="position">1<span>/6</span></strong></div>
+    <div class="hudBlock"><small>LAP</small><strong id="lap">1<span>/3</span></strong></div>
+    <div class="hudBlock timeBlock"><small>RACE TIME</small><strong id="timer">00:00.000</strong></div>
+    <button id="pauseBtn" aria-label="Pause">Ⅱ</button>
+  </div>
+  <div id="standings"></div>
+  <div class="mapWrap"><canvas id="map" width="240" height="160"></canvas><small id="courseName">MIDNIGHT DOCKS</small></div>
+  <div id="cue"></div><div id="towMeter" class="hidden"><div id="towFill"></div><b id="towText">TOW</b></div>
+  <div id="toast"></div>
+  <div class="bottomHud">
+    <div class="vitals"><div><small>SHIELD</small><b id="shieldNum">100</b></div><div class="bar"><i id="shieldBar"></i></div><div><small>HEAT</small><b id="heatNum">0%</b></div><div class="bar heat"><i id="heatBar"></i></div></div>
+    <div class="speed"><strong id="speed">450</strong><small>KM/H</small><div class="bar boost"><i id="boostBar"></i></div><small>BOOST</small></div>
+    <div class="ammo"><small>CHARGE</small><b id="ammo">18 / 18</b><small id="cooldowns">TOW READY · SAWS READY</small></div>
+  </div>
+  <div id="raceProgress"><i></i></div>
+  <div id="burstStatus"></div>
+  <div id="speedLines"></div>
+</div>
+<div id="touch" class="hidden">
+ <div class="touchStack"><div><button data-key="KeyQ">L AIR</button><button data-key="KeyE">R AIR</button><button data-key="KeyS">BRAKE</button></div><div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button></div></div>
+ <div class="touchStack"><div><button data-key="KeyX">TOW</button><button data-key="KeyC">SAWS</button><button data-key="KeyB">BURST</button></div><div><button data-key="ShiftLeft">BOOST</button><button data-key="Space">FIRE</button></div></div>
+</div>
+<div id="overlay" class="screen hidden"><div class="dialog"><div class="eyebrow"><i></i> PANKO RACE</div><h2 id="dialogTitle">PAUSED</h2><div id="dialogBody"></div><div id="dialogButtons"></div></div></div>
+<div id="countdown"></div>
+<div id="error" class="hidden"></div>
+<script>/* THREE_LIBRARY */</script>
+<script>
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+try {
+/* GAME_CODE */
+document.getElementById('boot').remove();
+} catch(e) {
+document.getElementById('boot').innerHTML='Unable to start. Check that WebGL is enabled.';
+console.error(e);
+}
+}));
+</script>
+</body>
+</html>

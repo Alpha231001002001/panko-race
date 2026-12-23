@@ -1,0 +1,19 @@
+{
+  "name": "panko-race",
+  "version": "1.0.0",
+  "description": "A single-player 3D arcade combat racer for the browser",
+  "author": "Dipanko Misra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alpha231001002001/panko-race.git"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.0"
+  }
+}

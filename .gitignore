@@ -1,0 +1,8 @@
+node_modules/
+.test-tools/
+*.tgz
+dist/
+_site/
+WhatsApp Image*
+tests/*.png
+tests/race-results.json

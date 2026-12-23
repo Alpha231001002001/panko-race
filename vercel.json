@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm --version",
+  "buildCommand": "node build.cjs --vercel",
+  "outputDirectory": "dist"
+}
